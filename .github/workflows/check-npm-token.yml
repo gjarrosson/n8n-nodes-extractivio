@@ -1,0 +1,40 @@
+# Temporary check that the NPM_TOKEN Actions secret is present and accepted
+# by the npm registry. This workflow never publishes a package and never prints
+# the token. Delete it after the check.
+
+name: Check NPM token
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - cursor/check-npm-token-2c2d
+
+permissions:
+  contents: read
+
+jobs:
+  whoami:
+    name: npm whoami
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail if NPM_TOKEN is missing
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "${NPM_TOKEN}" ]; then
+            echo "NPM_TOKEN secret is empty or not set"
+            exit 1
+          fi
+          echo "NPM_TOKEN secret is present"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: npm whoami
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm whoami
