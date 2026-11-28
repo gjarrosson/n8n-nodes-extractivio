@@ -1,0 +1,61 @@
+{
+	"name": "n8n-nodes-extractivio",
+	"version": "0.1.0",
+	"description": "n8n community node for Extractivio: convert PDF bank and credit card statements into transactions, CSV, QBO, OFX, QFX, QIF or Xero files.",
+	"license": "MIT",
+	"homepage": "https://www.extractivio.com/developers",
+	"keywords": [
+		"n8n-community-node-package",
+		"extractivio",
+		"bank statement",
+		"pdf",
+		"accounting",
+		"quickbooks",
+		"xero"
+	],
+	"author": {
+		"name": "Extractivio",
+		"email": "contact@extractivio.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/gjarrosson/n8n-nodes-extractivio.git"
+	},
+	"bugs": {
+		"url": "https://github.com/gjarrosson/n8n-nodes-extractivio/issues",
+		"email": "contact@extractivio.com"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/ExtractivioApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Extractivio/Extractivio.node.js",
+			"dist/nodes/Extractivio/ExtractivioTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "^0.58.8",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
