@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-extractivio",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "n8n community node for Extractivio: convert PDF bank and credit card statements into transactions, CSV, QBO, OFX, QFX, QIF or Xero files.",
 	"license": "MIT",
 	"homepage": "https://www.extractivio.com/developers",

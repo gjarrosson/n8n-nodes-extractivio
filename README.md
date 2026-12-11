@@ -10,7 +10,7 @@ Follow the [community nodes installation guide](https://docs.n8n.io/integrations
 
 ## Credentials
 
-You need an Extractivio account on the **Pro** or **Business** plan, because the API is not part of the Free plan.
+You need an Extractivio account. The **Free** plan includes 30 API/MCP pages a month (JSON and CSV, bank and credit-card statements only). **Pro** and **Business** add higher limits and accounting formats (QBO, QFX, OFX, QIF, and Xero).
 
 1. Sign in at [extractivio.com](https://www.extractivio.com) and create an API key on your account page. It starts with `ex_`.
 2. In n8n, create an **Extractivio API** credential and paste the key.
