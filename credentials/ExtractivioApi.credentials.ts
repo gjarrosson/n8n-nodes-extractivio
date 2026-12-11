@@ -27,7 +27,7 @@ export class ExtractivioApi implements ICredentialType {
 			default: '',
 			required: true,
 			description:
-				'Starts with ex_. Create one on your Extractivio account page (Pro or Business plan).',
+				'Starts with ex_. Create one on your Extractivio account page. The Free plan includes 30 API/MCP pages a month (JSON and CSV, bank and credit-card statements only).',
 		},
 		{
 			displayName: 'Base URL',
